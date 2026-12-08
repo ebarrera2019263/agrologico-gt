@@ -4,13 +4,16 @@ import Reveal from "@/components/Reveal";
 import AboutCarousel from "@/components/AboutCarousel";
 import ContactForm from "@/components/ContactForm";
 import ProductRail from "@/components/ProductRail";
+import ProjectCarousel from "@/components/ProjectCarousel";
 import BrandCatalog from "@/components/BrandCatalog";
 import Solutions from "@/components/Solutions";
 import ZoneMap from "@/components/ZoneMap";
+import HeroCarousel from "@/components/HeroCarousel";
+import HeroSlogan from "@/components/HeroSlogan";
 import { Arrow, Mail, Phone, Pin, WhatsApp } from "@/components/icons";
 import { Isotipo, Leaf } from "@/components/Leaf";
 import Logo from "@/components/Logo";
-import { brands, history, ownBrands, nav, products, projectPhotos, projectSteps, site, values, waLink } from "@/lib/content";
+import { brands, history, ownBrands, nav, products, projectPhotos, projectSlides, projectSteps, site, values, waLink } from "@/lib/content";
 
 function Button({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
   return (
@@ -59,14 +62,7 @@ export default function Home() {
         {/* HERO */}
         <section id="inicio" className="relative isolate flex min-h-[100svh] items-center overflow-clip">
           <div className="hero-media absolute inset-0 -z-20">
-            <Image
-              src="/img/photos/hero-aspersion.jpg"
-              alt="Aspersores regando hileras de cultivo con montañas al fondo"
-              fill
-              preload
-              sizes="100vw"
-              className="object-cover"
-            />
+            <HeroCarousel />
           </div>
           {/* Oscurece solo arriba (menú) y a la izquierda (titular); el resto de la foto conserva su color. */}
           <div className="absolute inset-x-0 top-0 -z-10 h-1/3 bg-gradient-to-b from-brand-900/70 to-transparent" />
@@ -75,15 +71,7 @@ export default function Home() {
 
           <div className="mx-auto w-full max-w-7xl px-6 pt-28">
             <div className="max-w-2xl">
-              <h1 className="text-5xl font-semibold leading-[1] tracking-tight text-balance text-white sm:text-6xl lg:text-7xl">
-                {["Soluciones", "y tecnología", "al alcance de todos."].map((w, k) => (
-                  <span key={w} className="block">
-                    <span className="hero-word" style={{ "--i": k } as React.CSSProperties}>
-                      {w}
-                    </span>
-                  </span>
-                ))}
-              </h1>
+              <HeroSlogan />
               <div className="hero-after mt-10 flex flex-wrap gap-3" style={{ "--i": 1 } as React.CSSProperties}>
                 <Button href="#productos">Ver productos</Button>
                 <Button href="#contacto" light>
@@ -98,7 +86,7 @@ export default function Home() {
         <section id="lineas-de-negocio" className="py-24 md:py-32">
           <div className="mx-auto max-w-7xl px-6">
             <Reveal className="flex flex-wrap items-end justify-between gap-6">
-              <SectionTitle title="Líneas de negocio" kicker="15 líneas, un solo proveedor" />
+              <SectionTitle title="Líneas de negocio" kicker="16 líneas, un solo proveedor" />
               <p className={`max-w-md ${body}`}>
                 Desde el diseño del proyecto hasta la puesta en marcha: riego, cultivos protegidos, energía, agua,
                 insumos y mucho más. Toca cada línea para ver equipos, marcas y cotizar.
@@ -113,7 +101,7 @@ export default function Home() {
           <Leaf line className="pointer-events-none absolute -top-16 -right-[8%] w-[min(1000px,130vw)] rotate-90 text-brand-500/35 lg:right-[2%]" />
           <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-14">
             <Reveal className="lg:pt-10">
-              <SectionTitle title="Productos" kicker="Sistemas de riego para profesionales" />
+              <SectionTitle title="Productos" kicker="Sistemas de riego" />
               <p className={`mt-6 ${body}`}>
                 Mangueras, goteros, aspersores, válvulas, filtros y tuberías de marcas de prestigio mundial y de
                 desarrollo propio. Soluciones para goteo, microaspersión, aspersión y riego mecanizado.
@@ -144,7 +132,7 @@ export default function Home() {
         {/* BANDA IMAGEN */}
         <section className="band relative isolate h-[70vh] min-h-[420px] overflow-clip">
           <div className="band-media absolute inset-x-0 -top-[12%] -bottom-[12%] -z-10">
-            <Image src="/img/photos/carrete.jpg" alt="Equipo de riego mecanizado en operación" fill sizes="100vw" className="object-cover" />
+            <Image src="/img/photos/surcos.jpg" alt="Vista aérea de un tractor preparando surcos en un campo" fill sizes="100vw" className="object-cover" />
           </div>
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-900/75 via-brand-900/10 to-transparent" />
           <Leaf
@@ -191,6 +179,7 @@ export default function Home() {
                     </span>
                     <p className="mt-3 text-xl font-medium">{st.title}</p>
                     <p className="mt-2 text-[15px] leading-relaxed text-white/80">{st.text}</p>
+                    {"note" in st && st.note && <p className="mt-2 text-sm text-sun italic">{st.note}</p>}
                   </Reveal>
                 ))}
               </ol>
@@ -204,10 +193,23 @@ export default function Home() {
                   key={ph.src}
                   delay={k * 80}
                   className={`relative overflow-hidden rounded-3xl bg-brand-800 ${
-                    k === 0 ? "col-span-2 row-span-2" : k === 1 ? "row-span-2" : ""
+                    // La primera ocupa 2×2; las otras cuatro llenan el bloque 2×2 de la derecha.
+                    k === 0 ? "col-span-2 row-span-2" : ""
                   }`}
                 >
-                  <Image src={ph.src} alt={ph.alt} fill sizes={k === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"} className="object-cover" />
+                  {k === 0 ? (
+                    // El recuadro grande es un carrusel: empieza con esta foto y sigue con las de projectSlides.
+                    <ProjectCarousel slides={[ph, ...projectSlides]} />
+                  ) : (
+                    <Image
+                      src={ph.src}
+                      alt={ph.alt}
+                      fill
+                      sizes="(min-width: 1024px) 25vw, 50vw"
+                      style={"position" in ph && ph.position ? { objectPosition: ph.position } : undefined}
+                      className="object-cover"
+                    />
+                  )}
                 </Reveal>
               ))}
             </ul>
@@ -269,12 +271,12 @@ export default function Home() {
         <section id="nosotros" className="bg-cream py-24 md:py-32">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[1fr_1.15fr]">
             <Reveal>
-              <SectionTitle title="Somos Agrologico" kicker="Soluciones agroindustriales" />
+              <SectionTitle title="Somos Agrologico Guatemala" kicker="Soluciones agroindustriales" />
               <div className={`mt-8 space-y-5 ${body}`}>
                 <p>
-                  Somos una empresa centroamericana con <strong className="text-brand-900">más de 18 años de experiencia</strong>{" "}
-                  proveyendo <strong className="text-brand-900">sistemas y equipos de riego, mangueras, válvulas y tecnología agroindustrial</strong>{" "}
-                  con atención personalizada y productos de vanguardia a nivel mundial.
+                  Somos una empresa centroamericana, con bodega en Fraijanes, Guatemala, y <strong className="text-brand-900">más de 18 años de experiencia</strong>{" "}
+                  proveyendo <strong className="text-brand-900">soluciones, tecnologías innovadoras y servicios con valor agregado</strong>{" "}
+                  al sector agroindustrial, brindando atención personalizada, equipos y productos de vanguardia a nivel mundial.
                 </p>
                 <p>
                   Nuestro propósito: incrementar la <strong className="text-brand-900">productividad, rentabilidad y desarrollo sostenible</strong>{" "}
@@ -285,7 +287,7 @@ export default function Home() {
                 {[
                   ["18+", "años en el mercado"],
                   ["6", "países de la región"],
-                  ["15", "líneas de negocio"],
+                  ["16", "líneas de negocio"],
                 ].map(([n, l]) => (
                   <div key={l}>
                     <dt className="text-4xl font-semibold text-brand-700">{n}</dt>
@@ -361,7 +363,7 @@ export default function Home() {
             <Reveal className="mt-24">
               <SectionTitle title="Un poco de historia" kicker="Agrologico 2.0" />
             </Reveal>
-            <ol className="mt-12 grid gap-8 md:grid-cols-4">
+            <ol className="mt-12 grid gap-8 md:grid-cols-2">
               {history.map((h, k) => (
                 <Reveal as="li" key={h.title} delay={k * 100} className="relative border-t-2 border-brand-500/30 pt-6">
                   <Leaf
@@ -423,8 +425,15 @@ export default function Home() {
                         <Mail className="size-5 text-brand-500" /> {site.email}
                       </a>
                     </li>
-                    <li className="flex min-h-11 items-center gap-3">
-                      <Pin className="size-5 text-brand-500" /> {site.address}
+                    <li>
+                      <a
+                        href={site.warehouse.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-h-11 items-start gap-3 py-2 leading-relaxed transition-colors hover:text-brand-600"
+                      >
+                        <Pin className="mt-0.5 size-5 shrink-0 text-brand-500" /> {site.address}
+                      </a>
                     </li>
                   </ul>
                 </div>
@@ -459,7 +468,7 @@ export default function Home() {
             <ul className="mt-4 space-y-1 text-[15px] text-brand-900/85">
               {products.map((p) => (
                 <li key={p.img}>
-                  <a href="#productos" className="inline-block py-1 transition-colors hover:text-brand-700 hover:underline">{p.title.join(" ").replace("- ", "")}</a>
+                  <a href="#productos" className="inline-block py-1 transition-colors hover:text-brand-700 hover:underline">{p.title.join(" ").replace("- ", "").trim()}</a>
                 </li>
               ))}
             </ul>
@@ -467,11 +476,43 @@ export default function Home() {
           <div>
             <h3 className="font-semibold text-brand-900">Contacto</h3>
             <ul className="mt-4 space-y-1 text-[15px] text-brand-900/85">
-              <li>{site.address}</li>
+              <li className="max-w-xs py-1 leading-relaxed">{site.address}</li>
               <li><a href={`mailto:${site.email}`} className="inline-block py-1 transition-colors hover:text-brand-700 hover:underline">{site.email}</a></li>
               <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-block py-1 transition-colors hover:text-brand-700 hover:underline">{site.phone}</a></li>
+              <li>
+                <a
+                  href={site.warehouse.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 py-1 transition-colors hover:text-brand-700 hover:underline"
+                >
+                  <Pin className="size-4 shrink-0" />
+                  Ubicación de la bodega
+                </a>
+              </li>
             </ul>
           </div>
+        </div>
+        {/* Ubicación exacta de la bodega. */}
+        <div className="mx-auto max-w-7xl px-6 pb-12">
+          <h3 className="font-semibold text-brand-900">Nuestra bodega</h3>
+          <div className="mt-4 overflow-hidden rounded-2xl border border-brand-900/10 shadow-sm">
+            <iframe
+              src={site.warehouse.embedUrl}
+              title="Ubicación de la bodega de Agrologico en Google Maps"
+              className="block h-72 w-full md:h-80"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+          <a
+            href={site.warehouse.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-medium text-brand-700 hover:underline"
+          >
+            Abrir en Google Maps <Arrow className="size-4" />
+          </a>
         </div>
         {/* Franja de lemas con la línea tricolor de la marca: verde · sol · verde. */}
         <div className="mx-auto max-w-7xl px-6">

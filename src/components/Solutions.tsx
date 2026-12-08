@@ -138,9 +138,18 @@ export default function Solutions() {
               </div>
             </div>
 
-            <div key={current.slug} className="solution-body grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr]">
+            <div key={current.slug} className={`solution-body grid gap-10 p-6 sm:p-10 ${current.gallery.length > 0 && !current.wideGallery ? (current.bigGallery ? "lg:grid-cols-[1fr_1.4fr]" : "lg:grid-cols-[1fr_1.05fr]") : ""}`}>
               <div>
                 <p className="text-lg leading-relaxed text-brand-900/85">{current.summary}</p>
+                {current.strip && (
+                  <Image
+                    src={current.strip.src}
+                    alt={current.strip.alt}
+                    width={current.strip.width}
+                    height={current.strip.height}
+                    className="mt-6 h-12 w-auto sm:h-14"
+                  />
+                )}
                 {current.tags && (
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {current.tags.map((t) => (
@@ -163,13 +172,29 @@ export default function Solutions() {
                 {current.partners.length > 0 && (
                   <>
                     <h4 className="mt-8 text-[15px] font-semibold text-brand-900">Marcas con las que trabajamos</h4>
-                    <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
+                    {/* 5 o 6 marcas van en 3 columnas (3+2 / 3+3) para no dejar un logo solo en la última fila */}
+                    <ul
+                      className={`mt-4 grid grid-cols-3 gap-3 ${
+                        current.partners.length === 5 || current.partners.length === 6 ? "" : "sm:grid-cols-4"
+                      }`}
+                    >
                       {current.partners.map((pt) => (
-                        <li
-                          key={pt.name}
-                          className="relative grid h-16 place-items-center rounded-2xl border border-brand-700/10 bg-white px-3"
-                        >
-                          <Image src={pt.logo} alt={pt.name} width={160} height={56} className="max-h-10 w-auto object-contain" />
+                        <li key={pt.name}>
+                          {pt.url ? (
+                            <a
+                              href={pt.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${pt.name}: sitio web (se abre en otra pestaña)`}
+                              className="relative grid h-16 place-items-center rounded-2xl border border-brand-700/10 bg-white px-3 transition-colors hover:border-brand-600"
+                            >
+                              <Image src={pt.logo} alt={pt.name} width={160} height={56} className="max-h-10 w-auto object-contain" style={pt.scale ? { transform: `scale(${pt.scale})` } : undefined} />
+                            </a>
+                          ) : (
+                            <div className="relative grid h-16 place-items-center rounded-2xl border border-brand-700/10 bg-white px-3">
+                              <Image src={pt.logo} alt={pt.name} width={160} height={56} className="max-h-10 w-auto object-contain" style={pt.scale ? { transform: `scale(${pt.scale})` } : undefined} />
+                            </div>
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -197,20 +222,25 @@ export default function Solutions() {
               </div>
 
               {/* Galería de equipos */}
+              {current.gallery.length > 0 && (
               <ul className={`grid content-start gap-3 ${current.gallery.length > 1 ? "grid-cols-2" : ""}`}>
                 {current.gallery.map((g, k) => (
                   <li
                     key={g.src}
-                    className={`relative overflow-hidden rounded-2xl bg-cream ${
-                      current.gallery.length === 1 || (current.gallery.length % 2 === 1 && k === 0)
-                        ? "col-span-2 aspect-[16/10]"
-                        : "aspect-square"
+                    className={`relative overflow-hidden rounded-2xl bg-white ${
+                      current.gallery.length === 1 ||
+                      g.wide ||
+                      (!current.gallery.some((x) => x.wide) && current.gallery.length % 2 === 1 && k === 0)
+                        ? `col-span-2 ${g.ratio ? "" : "aspect-[16/10]"}`
+                        : g.ratio ? "" : "aspect-square"
                     }`}
+                    style={g.ratio ? { aspectRatio: g.ratio } : undefined}
                   >
-                    <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 260px, 50vw" className={isPhoto(g.src) ? "object-cover" : "object-contain p-3 mix-blend-multiply"} />
+                    <Image src={g.src} alt={g.alt} fill sizes={current.wideGallery ? "(min-width: 1024px) 960px, 100vw" : g.wide ? `(min-width: 1024px) ${current.bigGallery ? 640 : 540}px, 100vw` : "(min-width: 1024px) 260px, 50vw"} className={isPhoto(g.src) ? "object-cover" : "object-contain p-3 mix-blend-multiply"} />
                   </li>
                 ))}
               </ul>
+              )}
             </div>
 
             {/* Navegación entre soluciones */}

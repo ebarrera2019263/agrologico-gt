@@ -7,8 +7,13 @@ export const site = {
   phone: "+502 6632 4158",
   whatsapp: "50257879431", // solo dígitos, con código de país
   email: "ventas@agrologico-ca.com",
-  url: "https://www.agrologico-ca.com",
-  address: "Ciudad de Guatemala, Guatemala", // TODO: dirección real
+  url: "https://agrologico-ca.com",
+  address: "Km 27 carretera a El Salvador, Parque Industrial CAES, Bodega C14, Fraijanes, Guatemala. CP 01062",
+  // Ubicación exacta de la bodega.
+  warehouse: {
+    mapsUrl: "https://maps.google.com/maps?q=14.45932674407959%2C-90.47369384765625&z=17&hl=es",
+    embedUrl: "https://maps.google.com/maps?q=14.45932674407959%2C-90.47369384765625&z=17&hl=es&output=embed",
+  },
   whatsappGreeting: "¡Hola, Agrologico! 👋 Vi su página web y me gustaría recibir información sobre sus productos y soluciones. ¿Me pueden ayudar?",
 };
 
@@ -27,56 +32,95 @@ export const nav = [
 
 export const products = [
   {
-    title: ["Cinta de goteo", "Mago"],
-    img: "/img/products/mago.png",
-    desc: "Cinta de goteo de alto rendimiento de SAB, hecha en Italia: riego uniforme y resistente a obstrucciones.",
+    title: ["Manguera y", "cinta de goteo"],
+    img: "/img/products/caudal.png",
+    img2: "/img/products/mago-rollo.png",
+    desc: "De alto rendimiento, autocompensadas, antidrenantes y antisifón. Fabricadas en Europa, con alta uniformidad y resistentes a obstrucciones.",
   },
   {
     title: ["Riego", "por goteo"],
-    img: "/img/products/goteo.jpg",
-    desc: "Mangueras y cintas con gotero integrado, goteros autocompensados y accesorios.",
+    img: "/img/products/goteros.jpg",
+    // Más margen a la derecha para no tapar la flecha.
+    imgClass: "pt-9 pb-4 pl-4 pr-16",
+    desc: "Goteros de botón, estándar y desarmables, altamente confiables. Tuberías de polietileno, tubín, estacas y accesorios.",
   },
   {
     title: ["Micro-", "aspersión"],
-    img: "/img/products/microaspersion.jpg",
+    img: "/img/products/microaspersores.jpg",
+    imgClass: "pt-9 pb-4 pl-4 pr-14",
     desc: "Microaspersores y nebulizadores para frutales, viveros e invernaderos.",
   },
   {
     title: ["Aspersión", "y cañones"],
-    img: "/img/products/aspersion.jpg",
-    desc: "Aspersores de impacto, cañones y equipos de riego por aspersión.",
+    img: "/img/products/aspersion-canones.jpg",
+    imgClass: "pt-9 pb-4 pl-4 pr-14",
+    desc: "Aspersores, cañones y equipos de riego por aspersión.",
+  },
+  {
+    title: ["Riego", "mecanizado"],
+    img: "/img/products/riego-mecanizado.jpg",
+    imgClass: "pt-10 pb-2 pl-2 pr-12",
+    desc: "Riego de calidad, combinando innovación, productividad y sostenibilidad. Nuestra gama de productos se adapta a todo tipo de suelos y cultivos.",
   },
   {
     title: ["Válvulas", "hidráulicas"],
-    img: "/img/products/valvula.jpg",
+    img: "/img/products/valvulas.jpg",
+    imgClass: "pt-9 pb-4 pl-4 pr-14",
     desc: "Válvulas de control, mariposa, ventosas y reguladoras de presión.",
   },
   {
-    title: ["Filtración", "de agua"],
-    img: "/img/products/filtro.jpg",
-    desc: "Filtros de malla, anillas y arena para proteger todo el sistema.",
+    title: ["Filtración", ""],
+    img: "/img/products/filtracion.jpg",
+    imgClass: "pt-9 pb-3 pl-3 pr-12",
+    desc: "Filtros de malla, anillas y arena para protección de todo el sistema.",
   },
   {
     title: ["Tuberías y", "conexiones"],
-    img: "/img/products/conexiones.jpg",
+    img: "/img/products/tuberias.jpg",
+    imgClass: "pt-9 pb-3 pl-3 pr-14",
     desc: "Tubería de polietileno y PVC, conectores, collarines y uniones.",
+  },
+  {
+    title: ["Bombas y", "motobombas"],
+    img: "/img/products/bomba-weg.jpg",
+    img2: "/img/products/bomba-wilo.jpg",
+    // Dos fotos con fondo blanco (JPG), lado a lado.
+    pair: true,
+    desc: "Bombas centrífugas, sumergibles y de pozo, y motobombas diésel para riego y abastecimiento de agua.",
+  },
+  {
+    title: ["Cultivos", "protegidos"],
+    img: "/img/products/protegidos-ventilador.jpg",
+    imgClass: "pt-8 pb-3 pl-3 pr-14",
+    desc: "Invernaderos, macrotúneles y equipos de climatización: ventiladores, calefactores y paneles evaporativos.",
   },
 ];
 
 // Líneas de negocio. Textos, equipos y marcas tomados de la presentación
 // "Agrologico 2.0 (Agosto 2026)". Las fotos de detalle viven en /img/solutions.
-type Partner = { name: string; logo: string };
-const p = (name: string, file: string, dir = "partners"): Partner => ({ name, logo: `/img/${dir}/${file}.png` });
+// scale: ajuste visual del logo dentro de su recuadro (1 = normal), para igualar logos con mucho o poco aire.
+type Partner = { name: string; logo: string; url?: string; scale?: number };
+const p = (name: string, file: string, dir = "partners", url?: string, scale?: number): Partner => ({
+  name,
+  logo: `/img/${dir}/${file}.png`,
+  url,
+  scale,
+});
 const sol = (file: string) => `/img/solutions/${file}.jpg`;
 
 // Fotografías a sangre (se recortan para llenar el recuadro); el resto son recortes de producto o diagramas.
 const PHOTOS = new Set([
-  "agua-bihox", "auto-controlador", "empaque-bolsas", "empaque-esquineros", "empaque-fundas", "ganaderia-lecheria",
+  "agua-bihox", "plasticos-canal", "plasticos-reservorio-circular", "plasticos-canal-obra", "plasticos-reservorio",
+  "bombas-cornell", "auto-controlador", "empaque-bolsas", "empaque-esquineros", "empaque-fundas", "ganaderia-lecheria",
   "granos-planta", "granos-robot", "granos-volcador", "plasticos-acolchado", "plasticos-geomembrana",
-  "plasticos-tutoreo", "precision-sensor", "protegidos-flores", "protegidos-macrotunel", "protegidos-nave",
+  "plasticos-tutoreo", "protegidos-flores", "protegidos-macrotunel", "protegidos-nave",
   "proyectos-aguacate", "proyectos-campo", "proyectos-invernaderos", "proyectos-planta", "riego-pivote",
 ]);
-export const isPhoto = (src: string) => PHOTOS.has(src.split("/").pop()!.replace(".jpg", ""));
+// Las fotos reales de proyectos (*-foto-N) siempre son fotografía a sangre.
+export const isPhoto = (src: string) => {
+  const name = src.split("/").pop()!.replace(".jpg", "");
+  return PHOTOS.has(name) || /-foto-\d+$/.test(name);
+};
 
 export type Solution = {
   slug: string;
@@ -86,7 +130,15 @@ export type Solution = {
   summary: string;
   items: string[];
   tags?: string[];
-  gallery: { src: string; alt: string }[];
+  // Franja ilustrativa opcional bajo el resumen (p. ej. íconos de especies).
+  // Galería a todo el ancho, debajo del texto (para imágenes con mucho detalle).
+  wideGallery?: boolean;
+  // Galería en la columna derecha pero un poco más ancha que el texto.
+  bigGallery?: boolean;
+  strip?: { src: string; alt: string; width: number; height: number };
+  // wide: esa foto ocupa todo el ancho de la galería. Si ninguna lo indica y el total es impar, la primera va a lo ancho.
+  // ratio: proporción del cuadro (ancho/alto) para imágenes muy anchas o altas; por defecto 16/10 o cuadrado.
+  gallery: { src: string; alt: string; wide?: boolean; ratio?: number }[];
   partners: Partner[];
 };
 
@@ -94,7 +146,7 @@ export const solutions: Solution[] = [
   {
     slug: "riego",
     title: "Sistemas y equipos de riego",
-    img: "/img/photos/riego-campo.jpg",
+    img: "/img/solutions/riego-foto-3.jpg",
     summary:
       "Soluciones que cubren todas las necesidades del mercado, con marcas de prestigio mundial y marcas de desarrollo propio: desde el gotero hasta el pivote central.",
     items: [
@@ -105,28 +157,41 @@ export const solutions: Solution[] = [
       "Válvulas hidráulicas, filtración, tuberías y conexiones",
     ],
     gallery: [
-      { src: sol("riego-mangueras"), alt: "Rollos de manguera de goteo" },
-      { src: sol("riego-microaspersores"), alt: "Microaspersores de distintos caudales" },
-      { src: sol("riego-canones"), alt: "Cañones de riego por aspersión" },
-      { src: sol("riego-enrollador"), alt: "Enrollador de riego Bauer" },
-      { src: sol("riego-valvula"), alt: "Válvula hidráulica de control" },
-      { src: sol("riego-pivote"), alt: "Pivote central regando un campo" },
+      { src: sol("riego-foto-1"), alt: "Aspersores regando una plantación joven de banano" },
+      { src: sol("riego-foto-2"), alt: "Aspersor en un cultivo de papa" },
+      { src: sol("riego-foto-3"), alt: "Plantación de papaya con riego por goteo" },
+      { src: sol("riego-foto-4"), alt: "Banano con líneas de riego por goteo" },
+      { src: sol("riego-foto-5"), alt: "Siembra nueva de banano con mangueras de goteo" },
+      { src: sol("riego-foto-6"), alt: "Surcos de banano con riego por goteo" },
     ],
     partners: [
-      p("NaanDanJain", "naandanjain", "brands"),
-      p("Rivulis", "rivulis", "brands"),
+      p("Caudal", "caudal", "brands", "https://www.caudal.es/"),
+      p("Nelson", "nelson", "brands", "https://www.nelsonirrigation.com/"),
+      p("Metzer", "metzer", "brands", "https://mx.metzer-group.com"),
+      // Mago es la cinta de goteo de SAB; se usa el logo de SAB hasta tener el de Mago.
+      p("Mago (SAB)", "sab", "brands", "https://www.sabspa.com/es/"),
+      p("Bauer", "bauer", "brands", "https://www.bauer-at.com/"),
+      p("Amiad", "amiad", "brands", "https://amiad.com/"),
+      p("Lama", "lama", "brands", "https://lama.es/"),
+      p("Komet", "komet", "brands"),
+      p("Automat", "automat", "brands"),
+      p("Antelco", "antelco", "brands"),
+      p("Azud", "azud", "brands"),
+      p("Raphael", "raphael", "brands"),
       p("Bermad", "bermad", "brands"),
+      p("STF", "stf"),
+      p("Aquestia", "aquestia"),
+      p("A.R.I.", "ari", "brands"),
       p("Valley", "valley", "brands"),
-      p("Bauer", "bauer", "brands"),
-      p("Nelson", "nelson", "brands"),
-      p("Rain Bird", "rainbird", "brands"),
-      p("Amiad", "amiad", "brands"),
+      p("Genebre", "genebre", "brands"),
+      p("Plasson", "plasson", "brands"),
+      p("Tavlit", "tavlit", "brands"),
     ],
   },
   {
     slug: "cultivos-protegidos",
     title: "Cultivos protegidos",
-    img: "/img/photos/invernadero.jpg",
+    img: "/img/solutions/protegidos-portada.jpg",
     summary: "Invernaderos, casas malla, túneles, naves agrícolas, equipos complementarios e insumos.",
     items: [
       "Invernaderos, macrotúneles y casas malla",
@@ -136,21 +201,21 @@ export const solutions: Solution[] = [
       "Motorreductores y cremalleras para apertura de ventanas",
     ],
     gallery: [
-      { src: sol("protegidos-macrotunel"), alt: "Macrotúneles con cultivo" },
-      { src: sol("protegidos-flores"), alt: "Túneles con cultivo de flores" },
-      { src: sol("protegidos-nave"), alt: "Nave agrícola" },
-      { src: sol("protegidos-ventilador"), alt: "Ventilador de circulación para invernadero" },
-      { src: sol("protegidos-calefactor"), alt: "Calefactor para invernadero" },
-      { src: sol("protegidos-panel"), alt: "Panel evaporativo de enfriamiento" },
+      { src: sol("protegidos-foto-1"), alt: "Invernadero con iluminación para cultivo encendida" },
+      { src: sol("protegidos-foto-2"), alt: "Hileras de invernaderos multitúnel" },
+      { src: sol("protegidos-foto-3"), alt: "Invernadero multitúnel con ventilación cenital" },
+      { src: sol("protegidos-foto-4"), alt: "Entrada de invernadero multitúnel con antecámara" },
+      { src: sol("protegidos-foto-5"), alt: "Macrotúnel con cultivo de crisantemos" },
+      { src: sol("protegidos-foto-6"), alt: "Nave de estructura metálica" },
     ],
     partners: [
-      p("Ridder", "ridder"),
-      p("Vostermans Ventilation", "vostermans"),
+      p("Asthor Agrícola", "asthor", "partners", undefined, 1.15),
+      p("Ridder", "ridder", "partners", undefined, 0.8),
+      p("Skov-Sercom", "skov-sercom"),
+      p("Termotecnica Pericoli", "pericoli"),
+      p("Buwatec", "buwatec"),
       p("Multifan", "multifan"),
       p("Fluence by Osram", "fluence"),
-      p("Termotecnica Pericoli", "pericoli"),
-      p("Asthor Agrícola", "asthor"),
-      p("Buwatec", "buwatec"),
     ],
   },
   {
@@ -165,26 +230,25 @@ export const solutions: Solution[] = [
       "Control de clima para invernaderos",
       "Estaciones meteorológicas y sensores",
       "Software de monitoreo",
+      "Tensiómetros",
     ],
     gallery: [
       { src: sol("auto-controlador"), alt: "Controlador de riego instalado en campo" },
       { src: sol("auto-fertirriego"), alt: "Equipo de ferti-riego" },
-      { src: sol("auto-tableros"), alt: "Tableros de control de clima" },
-      { src: sol("auto-cx500"), alt: "Sistema de control con software de monitoreo" },
+      { src: sol("auto-foto-1"), alt: "Equipos de ferti-riego con filtros Agrologico instalados" },
+      { src: sol("auto-foto-2"), alt: "Bombas dosificadoras HortiMax y equipo de ferti-riego" },
     ],
     partners: [
-      p("Talgil", "talgil"),
       p("Ridder", "ridder"),
       p("Skov-Sercom", "skov-sercom"),
-      p("Sercom", "sercom"),
+      p("Talgil", "talgil"),
       p("Spectrum Technologies", "spectrum"),
-      p("WatchDog", "watchdog"),
     ],
   },
   {
     slug: "proyectos",
     title: "Diseño y desarrollo de proyectos",
-    img: "/img/photos/tanques.jpg",
+    img: "/img/solutions/proyectos-foto-1.jpg",
     summary:
       "Acompañamos el proyecto completo: diseño, suministro, instalación y puesta en marcha, con soporte técnico en campo.",
     items: [
@@ -194,17 +258,18 @@ export const solutions: Solution[] = [
       "Proyectos llave en mano",
     ],
     gallery: [
-      { src: sol("proyectos-planta"), alt: "Vista aérea de un proyecto agroindustrial" },
-      { src: sol("proyectos-campo"), alt: "Riego por aspersión en campo" },
-      { src: sol("proyectos-aguacate"), alt: "Plantación de aguacate con riego" },
-      { src: sol("proyectos-invernaderos"), alt: "Invernaderos de un proyecto" },
+      { src: sol("proyectos-foto-1"), alt: "Estación de bombeo instalada en campo" },
+      { src: sol("proyectos-foto-2"), alt: "Vista aérea de un proyecto de caña de azúcar" },
+      { src: sol("proyectos-foto-3"), alt: "Reservorio con geomembrana y aireador flotante" },
+      { src: sol("proyectos-foto-4"), alt: "Caseta de bombeo y cabezal de válvulas" },
+      { src: sol("proyectos-foto-5"), alt: "Válvulas hidráulicas de control en un cabezal" },
     ],
     partners: [],
   },
   {
     slug: "granos",
     title: "Manejo de granos",
-    img: "/img/photos/granos.jpg",
+    img: "/img/solutions/granos-principal.jpg",
     summary:
       "Almacenamiento, recepción y procesamiento de granos, con agrointeligencia para monitorear la poscosecha.",
     items: [
@@ -212,19 +277,25 @@ export const solutions: Solution[] = [
       "Volcadores de camiones y recepción de grano",
       "Equipos de procesamiento",
       "Agrointeligencia y monitoreo del grano almacenado",
+      "Robot de acomodamiento de granos",
     ],
     gallery: [
-      { src: sol("granos-planta"), alt: "Planta de silos al atardecer" },
-      { src: sol("granos-volcador"), alt: "Volcador de camiones Saur" },
-      { src: sol("granos-robot"), alt: "Robot de monitoreo dentro de un silo" },
-      { src: sol("granos-agrointeligencia"), alt: "Esquema de agrointeligencia de poscosecha" },
+      { src: sol("granos-foto-5"), alt: "Planta de silos de granos al atardecer con camiones", wide: true },
+      {
+        src: sol("granos-agrointeligencia"),
+        alt: "Soluciones en agrointeligencia para plantas de acopio, secadoras y almacenamiento de granos",
+        wide: true,
+        ratio: 602 / 292,
+      },
+      { src: sol("granos-foto-6"), alt: "Volcador de camiones SAUR" },
+      { src: sol("granos-foto-7"), alt: "Robot sobre granos almacenados dentro de un silo" },
     ],
     partners: [
       p("Kepler Weber", "kepler-weber"),
-      p("Saur", "saur"),
-      p("Ferraz", "ferraz"),
-      p("Zaccaria", "zaccaria"),
       p("Procer", "procer"),
+      p("Saur", "saur"),
+      p("Zaccaria", "zaccaria"),
+      p("Ferraz", "ferraz"),
     ],
   },
   {
@@ -239,33 +310,49 @@ export const solutions: Solution[] = [
       "Tableros de datos para producción, almacén, logística y trazabilidad",
     ],
     gallery: [
-      { src: sol("precision-tablero"), alt: "Tablero de datos de producción agrícola" },
-      { src: sol("precision-erp"), alt: "Procesos que cubre el ERP agro" },
-      { src: sol("precision-sensor"), alt: "Sensor instalado en un árbol frutal" },
+      { src: sol("precision-erp"), alt: "Procesos que cubre el ERP agro", wide: true, ratio: 1200 / 651 },
+      { src: sol("precision-tablero"), alt: "Tablero de datos de producción agrícola", wide: true, ratio: 1200 / 565 },
     ],
     partners: [p("Hispatec", "hispatec"), p("SensiGrow", "sensigrow")],
   },
   {
     slug: "motores",
-    title: "Generadores y motobombas",
-    img: "/img/photos/generador.jpg",
-    summary: "Generadores eléctricos, motobombas, motores y bombas, con repuestos originales.",
-    items: ["Generadores eléctricos", "Motobombas y bombas de agua", "Motores", "Torres de iluminación", "Repuestos"],
+    title: "Generadores eléctricos y motores",
+    img: "/img/photos/generador-mwm.jpg",
+    summary: "Generadores eléctricos, motores y torres de iluminación, con repuestos originales.",
+    items: ["Generadores eléctricos", "Motores", "Torres de iluminación", "Repuestos"],
     gallery: [
-      { src: sol("motores-generador"), alt: "Generador eléctrico MWM" },
-      { src: sol("motores-motobomba"), alt: "Motobomba sobre remolque" },
-      { src: sol("motores-motor"), alt: "Motor diésel" },
-      { src: sol("motores-torre"), alt: "Torre de iluminación" },
+      { src: sol("motores-generador-abierto"), alt: "Generador eléctrico MWM abierto" },
+      { src: sol("motores-motor-azul"), alt: "Motor diésel MWM" },
+      { src: sol("motores-motor-plata"), alt: "Motor diésel" },
+      { src: sol("motores-motor-azul-2"), alt: "Motor diésel de seis cilindros" },
+      { src: sol("motores-repuestos-mwm"), alt: "Repuestos originales MWM" },
+    ],
+    partners: [p("MWM", "mwm"), p("US Motors", "us-motors")],
+  },
+  {
+    slug: "bombas",
+    title: "Bombas y motobombas",
+    img: "/img/photos/motobomba.jpg",
+    summary: "Bombas y motobombas para riego, pozos y abastecimiento de agua, con repuestos originales.",
+    items: ["Motobombas", "Bombas de agua", "Bombas para pozo", "Tanques de presión", "Repuestos"],
+    gallery: [
+      { src: sol("bombas-pozo"), alt: "Bombas sumergibles y de turbina vertical para pozo" },
+      { src: sol("bombas-centrifuga-weg"), alt: "Bomba centrífuga de acero inoxidable con motor WEG" },
+      { src: sol("bombas-wilo-base"), alt: "Bomba centrífuga Wilo sobre base con motor" },
+      { src: sol("bombas-wilo-ipl"), alt: "Bomba en línea Wilo IPL" },
+      { src: sol("bombas-cornell"), alt: "Bomba centrífuga Cornell" },
     ],
     partners: [
-      p("MWM", "mwm"),
+      p("Wilo", "wilo"),
+      p("American-Marsh Pumps", "american-marsh", "partners", undefined, 1.35),
+      p("Scot Pump", "scot-pump", "partners", undefined, 1.35),
       p("Goulds Pumps", "goulds-pumps"),
       p("Goulds Water Technology", "goulds-xylem"),
-      p("Hayward", "hayward"),
-      p("US Motors", "us-motors"),
-      p("Zebol", "zebol"),
-      p("HCP", "hcp"),
-      p("Well Mate", "wellmate"),
+      p("Caprari", "caprari"),
+      p("Rovatti Pompe", "rovatti"),
+      p("Cornell", "cornell", "brands"),
+      p("Grundfos", "grundfos", "brands", undefined, 0.8),
     ],
   },
   {
@@ -274,13 +361,14 @@ export const solutions: Solution[] = [
     img: "/img/photos/ganaderia.jpg",
     isNew: true,
     summary: "Soluciones llave en mano para instalaciones de bovinos, porcinos y aves: clima, ventilación y control.",
+    strip: { src: "/img/solutions/ganaderia-especies.png", alt: "Bovinos, porcinos, aves e insectos", width: 418, height: 90 },
     items: ["Soluciones llave en mano", "Control de clima y ventilación para galpones", "Monitoreo desde la computadora"],
     gallery: [
       { src: sol("ganaderia-galpon"), alt: "Esquema de galpón equipado con control de clima" },
       { src: sol("ganaderia-sistema"), alt: "Galpón con sistema de monitoreo" },
       { src: sol("ganaderia-lecheria"), alt: "Establo lechero" },
     ],
-    partners: [p("Skov-Sercom", "skov-sercom")],
+    partners: [p("Skov-Sercom", "skov-sercom"), p("Big Dutchman", "big-dutchman")],
   },
   {
     slug: "poscosecha",
@@ -289,19 +377,20 @@ export const solutions: Solution[] = [
     summary: "Líneas de lavado, selección y empaque para preparar la fruta y la hortaliza para el mercado.",
     items: ["Líneas de lavado y selección", "Equipos de empaque"],
     gallery: [
-      { src: sol("poscosecha-linea"), alt: "Línea de selección de fruta" },
-      { src: sol("poscosecha-linea-2"), alt: "Línea de lavado y empaque" },
+      { src: sol("poscosecha-linea"), alt: "Línea de selección de fruta", wide: true, ratio: 944 / 434 },
+      { src: sol("poscosecha-linea-2"), alt: "Línea de lavado y empaque", wide: true, ratio: 970 / 498 },
     ],
     partners: [p("Rochin", "rochin")],
   },
   {
     slug: "nutricion",
     title: "Nutrición vegetal y bioprotectores",
-    img: "/img/photos/nutricion.jpg",
+    img: "/img/photos/nutricion-maiz.jpg",
     summary: "Fertilizantes foliares, bioestimulantes y bioprotectores para un cultivo sano y productivo.",
-    items: ["Nutrición foliar", "Bioestimulantes", "Bioprotectores", "Correctores de magnesio"],
-    gallery: [{ src: sol("nutricion-fico"), alt: "Línea de productos de Grupo Fico" }],
-    partners: [p("TIM FoliUp", "foliup"), p("Sunfortis", "sunfortis"), p("TIMAB Magnesium", "timab"), p("Grupo Fico", "fico")],
+    items: ["Nutrición foliar", "Bioestimulantes", "Bioprotectores", "Correctores de magnesio", "Protección solar"],
+    bigGallery: true,
+    gallery: [{ src: sol("nutricion-fico"), alt: "Línea de productos de Grupo Fico", wide: true, ratio: 1200 / 745 }],
+    partners: [p("Grupo Fico", "fico"), p("Sunfortis", "sunfortis"), p("TIM FoliUp", "foliup")],
   },
   {
     slug: "empaque",
@@ -310,19 +399,20 @@ export const solutions: Solution[] = [
     isNew: true,
     summary: "Empaque 100 % biodegradable y compostable, 100 % libre de PE.",
     tags: ["100 % biodegradable", "100 % compostable", "Libre de PE"],
-    items: ["Esquineros de cartón", "Fundas para racimo", "Bolsas para caja de exportación", "Pallets de madera"],
+    items: ["Esquineros de fécula de madera", "Esquineros de cartón", "Fundas para racimo", "Bolsas para caja de exportación", "Pallets de madera"],
     gallery: [
       { src: sol("empaque-esquineros"), alt: "Esquineros de cartón" },
-      { src: sol("empaque-fundas"), alt: "Fundas protegiendo racimos de banano" },
+      { src: sol("empaque-esquineros-blancos"), alt: "Esquineros de cartón blancos" },
       { src: sol("empaque-bolsas"), alt: "Bolsa dentro de caja de exportación" },
-      { src: sol("empaque-pallets"), alt: "Pallets de madera" },
+      { src: sol("empaque-fundas"), alt: "Fundas protegiendo racimos de banano" },
+      { src: sol("empaque-pallets-sm"), alt: "Pallets de madera", wide: true },
     ],
     partners: [p("Ângulo Reto", "angulo-reto"), p("TEX", "tex"), p("Zero Plástico", "zero-plastico")],
   },
   {
     slug: "plasticos",
     title: "Plásticos agrícolas y geomembranas",
-    img: "/img/photos/acolchado.jpg",
+    img: "/img/solutions/plasticos-foto-1.jpg",
     summary: "Acolchado, películas, mallas y geomembranas para cultivos, reservorios y canales.",
     tags: ["Acolchado cristal", "Acolchado negro", "Acolchado verde"],
     items: [
@@ -332,26 +422,32 @@ export const solutions: Solution[] = [
       "Geomembranas para reservorios y canales",
     ],
     gallery: [
-      { src: sol("plasticos-acolchado"), alt: "Campo con acolchado plástico" },
-      { src: sol("plasticos-geomembrana"), alt: "Canal revestido con geomembrana" },
-      { src: sol("plasticos-tutoreo"), alt: "Malla de tutoreo con planta" },
-      { src: sol("plasticos-malla"), alt: "Rollo de malla de sombra" },
+      { src: sol("plasticos-canal"), alt: "Canal revestido con geomembrana", ratio: 3 / 4 },
+      { src: sol("plasticos-reservorio-circular"), alt: "Reservorio circular con geomembrana", ratio: 3 / 4 },
+      { src: sol("plasticos-canal-obra"), alt: "Instalación de geomembrana en canal", ratio: 3 / 4 },
+      { src: sol("plasticos-reservorio"), alt: "Reservorio revestido con geomembrana", ratio: 3 / 4 },
+      {
+        src: sol("plasticos-peliculas-mallas-2x2"),
+        alt: "Película para invernadero, malla de sombra, malla de tutoreo y acolchado plástico",
+        wide: true,
+      },
     ],
     partners: [p("Cotexa", "cotexa"), p("Agroplásticos", "agroplasticos")],
   },
   {
     slug: "insumos",
-    title: "Insumos y control de plagas",
-    img: "/img/photos/plagas.jpg",
+    title: "Insumos agrícolas",
+    img: "/img/solutions/insumos-foto-1.jpg",
     summary: "Sustratos, bandejas, macetas y productos para el control de plagas y roedores.",
-    items: ["Sustratos de fibra de coco", "Bandejas de germinación y macetas", "Control de plagas", "Control de roedores"],
+    items: ["Sustratos de fibra de coco", "Sustrato para germinación (turba)", "Bandejas de germinación y macetas", "Control de plagas", "Control de roedores"],
     gallery: [
-      { src: sol("insumos-sustrato"), alt: "Sustrato de coco con hortalizas" },
-      { src: sol("insumos-bandejas"), alt: "Bandeja de germinación" },
+      { src: sol("insumos-fico-hortalizas"), alt: "Sustrato de fibra de coco Fico con hortalizas" },
+      { src: sol("insumos-bandeja"), alt: "Bandeja de germinación" },
       { src: sol("insumos-macetas"), alt: "Macetas plásticas" },
-      { src: sol("insumos-cebo"), alt: "Producto para control de roedores" },
+      { src: sol("insumos-seda"), alt: "Pallet de sustrato SEDA" },
+      { src: sol("insumos-zapicol"), alt: "Zapicol 53, control de plagas de Zapi" },
     ],
-    partners: [p("Zapi", "zapi"), p("SEDA", "seda"), p("Grupo Fico", "fico")],
+    partners: [p("Grupo Fico", "fico"), p("Zapi", "zapi"), p("SEDA", "seda")],
   },
   {
     slug: "solar",
@@ -365,21 +461,24 @@ export const solutions: Solution[] = [
   {
     slug: "agua",
     title: "Tratamiento de agua",
-    img: "/img/photos/agua.jpg",
-    summary: "Oxigenación, nanoburbujas, separación de sólidos y reutilización del agua de drenaje.",
+    img: "/img/solutions/agua-foto-1.jpg",
+    summary: "Oxigenación, nanoburbujas, separación de sólidos y recirculación del agua de drenaje.",
     items: [
+      "Recirculación del agua de drenaje",
+      "Separadores de sólidos",
+      "Agua potable",
+      "Desalinización",
+      "Tratamiento de aguas residuales",
+      "Nanofiltración / ósmosis inversa",
       "Oxigenación del agua de riego",
       "Tecnología de nanoburbujas",
-      "Separadores de sólidos",
-      "Reutilización del agua de drenaje",
     ],
     gallery: [
-      { src: sol("agua-moleaer"), alt: "Equipo de nanoburbujas Moleaer" },
-      { src: sol("agua-bihox"), alt: "Equipo de oxigenación Bihox instalado" },
-      { src: sol("agua-separador"), alt: "Separador de sólidos" },
-      { src: sol("agua-reuso"), alt: "Esquema de reutilización del agua de drenaje" },
+      { src: sol("agua-foto-1"), alt: "Equipo de desinfección UV VitaLite y filtros de arena Agrologico" },
+      { src: sol("agua-foto-2"), alt: "Filtros de arena y módulos de tratamiento de agua" },
+      { src: sol("agua-foto-3"), alt: "Silos de agua clorada y tratada con UV dentro de una nave" },
     ],
-    partners: [p("Bihox", "bihox"), p("Moleaer", "moleaer"), p("Ridder", "ridder")],
+    partners: [p("Ridder", "ridder"), p("Skov-Sercom", "skov-sercom"), p("Bihox", "bihox"), p("Moleaer", "moleaer"), p("H2O Innovation", "h2o-innovation")],
   },
 ];
 
@@ -430,7 +529,7 @@ export const crops: Crop[] = [
     intro: "Riego mecanizado y bombeo para grandes extensiones, con el agua bajo control.",
     offer: [
       { line: "riego", text: "Pivotes, enrolladores y cañones de riego" },
-      { line: "motores", text: "Motobombas y generadores" },
+      { line: "bombas", text: "Bombas y motobombas" },
       { line: "plasticos", text: "Geomembranas para reservorios y canales" },
       { line: "automatizacion", text: "Controladores y ferti-riego" },
     ],
@@ -470,7 +569,7 @@ export const crops: Crop[] = [
     intro: "Agua y energía para plantaciones extensas, con datos para gestionar la finca.",
     offer: [
       { line: "riego", text: "Aspersión y riego por goteo" },
-      { line: "motores", text: "Motobombas y generadores" },
+      { line: "bombas", text: "Bombas y motobombas" },
       { line: "solar", text: "Energía solar para bombeo" },
       { line: "precision", text: "Software de gestión agrícola" },
     ],
@@ -495,15 +594,35 @@ export const crops: Crop[] = [
 export const projectSteps = [
   { title: "Diagnóstico y diseño", text: "Visitamos la finca, medimos el agua y el suelo, y diseñamos el sistema a la medida del cultivo." },
   { title: "Suministro", text: "Equipos de marcas de prestigio mundial y de desarrollo propio, con entrega en la región." },
-  { title: "Instalación", text: "Nuestro equipo técnico instala y prueba cada componente en campo." },
+  {
+    title: "Instalación",
+    text: "Nuestro equipo técnico instala y prueba cada componente en campo.",
+    note: "A través de la supervisión y los proyectos ya en mano.",
+  },
   { title: "Puesta en marcha y soporte", text: "Capacitamos a tu personal y te acompañamos con soporte técnico después de la entrega." },
+];
+
+// Fotos del carrusel grande de Proyectos (va en el recuadro 2×2 del mosaico, después de la primera foto de projectPhotos).
+const pj = (file: string) => `/img/photos/proyectos/${file}.jpg`;
+export const projectSlides = [
+  { src: pj("tomate-fibra-coco"), alt: "Tomate en invernadero cultivado en sacos de fibra de coco con riego por goteo" },
+  { src: pj("cabezal-fertirriego"), alt: "Cabezal de fertirriego con filtros, bomba y tablero de control junto a un tanque" },
+  { src: pj("vivero-nebulizacion"), alt: "Vivero de plantas ornamentales con nebulizadores colgantes" },
+  { src: "/img/photos/tuberia-instalacion.jpg", alt: "Cuadrilla descargando tubería galvanizada de un remolque en el campo" },
+  { src: pj("hortalizas-aspersion"), alt: "Hortalizas en surcos regadas con aspersores" },
+  { src: pj("papa-goteo"), alt: "Cultivo de papa en surcos con riego por goteo" },
+  { src: pj("aspersores-campo"), alt: "Aspersores regando un campo verde" },
+  { src: pj("pina-acolchado"), alt: "Plantación de piña sobre acolchado plástico" },
+  { src: pj("vivero-palma"), alt: "Vivero de palma en bolsas en campo abierto" },
+  { src: pj("papaya-goteo"), alt: "Plantación de papaya con mangueras de riego por goteo" },
 ];
 
 export const projectPhotos = [
   { src: "/img/solutions/proyectos-planta.jpg", alt: "Vista aérea de un proyecto agroindustrial con naves y bodegas" },
   { src: "/img/solutions/proyectos-bombeo.jpg", alt: "Estación de bombeo instalada junto a un río" },
-  { src: "/img/photos/tanques.jpg", alt: "Vista aérea de invernaderos y parcelas tecnificadas" },
+  { src: "/img/photos/pozo-perforacion.jpg", alt: "Perforación de un pozo con camión perforador y tubería lista para instalar" },
   { src: "/img/solutions/proyectos-invernaderos.jpg", alt: "Invernaderos de un proyecto de cultivos protegidos" },
+  { src: pj("banano-aspersion"), alt: "Siembra nueva de banano con riego por aspersión", position: "50% 70%" },
 ];
 
 // Marcas propias de Agrologico para riego. Logos en /img/own.
@@ -524,8 +643,6 @@ export const ownBrands = [
 ];
 
 export const brands = [
-  { id: "naandanjain", name: "NaanDanJain" },
-  { id: "rivulis", name: "Rivulis" },
   { id: "bermad", name: "Bermad" },
   { id: "rainbird", name: "Rain Bird" },
   { id: "valley", name: "Valley" },
@@ -558,10 +675,8 @@ export const brands = [
 ];
 
 export const history = [
-  { year: "Origen", title: "Costa Rica · Guatemala · Nicaragua", text: "Nace Agrologico Sistemas Tecnológicos con presencia regional." },
-  { year: "2025", title: "Fusión", text: "Agrologico se integra con NaanDanJain Irrigation." },
-  { year: "2026", title: "Adquisición", text: "Se suma la operación de NaanDan by Rivulis." },
-  { year: "2026", title: "Agrologico 2.0", text: "Una nueva etapa: más soluciones, más tecnología, más región." },
+  { year: "2008", title: "Costa Rica · Guatemala · Nicaragua", text: "Nace Agrologico Sistemas Tecnológicos con presencia regional." },
+  { year: "2025", title: "Agrologico 2.0", text: "Una nueva etapa: más soluciones, más tecnología, más región." },
 ];
 
 export const values = [
@@ -577,19 +692,24 @@ export type Zone = {
   name: string;
   detail: string;
   paths: string[];
+  advisor: string; // asesor de ventas de la zona
   phone: string;
   whatsapp: string; // solo dígitos, con código de país
+  mapOnly?: boolean; // solo se muestra en el mapa, no en la lista
 };
+
+// Asesor que atiende las zonas sin asesor propio (número general).
+const MONTO = { advisor: "Ing. Antonio Montó", phone: "+502 5787 9431", whatsapp: "50257879431" };
 
 export const zones: Zone[] = [
   {
     id: "gt-central",
     country: "Guatemala",
-    name: "Central",
-    detail: "Guatemala, Sacatepéquez y Chimaltenango",
+    name: "General",
+    detail: "Guatemala",
     paths: ["gt-central"],
-    phone: site.phone,
-    whatsapp: site.whatsapp,
+    ...MONTO,
+    mapOnly: true,
   },
   {
     id: "gt-altiplano",
@@ -597,8 +717,9 @@ export const zones: Zone[] = [
     name: "Altiplano y Verapaces",
     detail: "Huehuetenango, San Marcos, Quetzaltenango, Quiché y las Verapaces",
     paths: ["gt-altiplano"],
-    phone: "+502 5000 0102",
-    whatsapp: "50250000102",
+    advisor: "Ing. Rubén Carau",
+    phone: "+502 3083 2413",
+    whatsapp: "50230832413",
   },
   {
     id: "gt-nororiente",
@@ -606,8 +727,9 @@ export const zones: Zone[] = [
     name: "Nor Oriente",
     detail: "Petén, Izabal, Zacapa, Chiquimula, Jalapa y Jutiapa",
     paths: ["gt-nororiente"],
-    phone: "+502 5000 0103",
-    whatsapp: "50250000103",
+    advisor: "Ing. Víctor Manuel Ramírez Recinos",
+    phone: "+502 3026 5028",
+    whatsapp: "50230265028",
   },
   {
     id: "gt-costasur",
@@ -615,21 +737,22 @@ export const zones: Zone[] = [
     name: "Costa Sur",
     detail: "Escuintla, Suchitepéquez, Retalhuleu y Santa Rosa",
     paths: ["gt-costasur"],
-    phone: "+502 5000 0104",
-    whatsapp: "50250000104",
+    advisor: "Ing. Kevin Daniel Cifuentes Guevara",
+    phone: "+502 3055 3858",
+    whatsapp: "50230553858",
   },
-  { id: "sv", country: "El Salvador", name: "El Salvador", detail: "Cobertura nacional", paths: ["sv"], phone: "+503 7000 0001", whatsapp: "50370000001" },
-  { id: "hn", country: "Honduras", name: "Honduras", detail: "Cobertura nacional", paths: ["hn"], phone: "+504 9000 0001", whatsapp: "50490000001" },
-  { id: "bz", country: "Belice", name: "Belice", detail: "Cobertura nacional", paths: ["bz"], phone: "+501 600 0001", whatsapp: "5016000001" },
+  { id: "sv", country: "El Salvador", name: "El Salvador", detail: "Cobertura nacional", paths: ["sv"], ...MONTO },
+  { id: "hn", country: "Honduras", name: "Honduras", detail: "Cobertura nacional", paths: ["hn"], ...MONTO },
+  { id: "bz", country: "Belice", name: "Belice", detail: "Cobertura nacional", paths: ["bz"], ...MONTO },
   {
     id: "ni-cr",
     country: "Costa Rica y Nicaragua",
     name: "Costa Rica y Nicaragua",
     detail: "Presencia histórica",
     paths: ["ni", "cr"],
-    phone: "+506 8000 0001",
-    whatsapp: "50680000001",
+    ...MONTO,
   },
+  { id: "caribe", country: "Caribe", name: "Caribe", detail: "Islas del Caribe", paths: ["caribe"], ...MONTO, mapOnly: true },
 ];
 
 // Enlace de WhatsApp a un número específico (p. ej. el asesor de una zona).
@@ -652,7 +775,19 @@ export type BrandCatalog = {
 const plogo = (file: string) => `/img/partners/${file}.png`;
 const blogo = (file: string) => `/img/brands/${file}.png`;
 
-export const brandCatalog: BrandCatalog[] = [
+// Orden en que se muestran las marcas de cada pestaña (pedido por Agrologico). Las que no
+// están en la lista van después, en el orden en que aparecen en el catálogo.
+const BRAND_ORDER: Record<BrandCatalog["group"], string[]> = {
+  riego: ["caudal", "nelson", "bauer", "sab", "metzer", "antelco", "azud", "automat", "lama", "komet"],
+  otras: ["asthor", "fico", "kepler-weber", "ridder", "skov", "hispatec", "mwm"],
+};
+const rank = (b: BrandCatalog) => {
+  const order = BRAND_ORDER[b.group];
+  const i = order.indexOf(b.id);
+  return i === -1 ? order.length : i;
+};
+
+const brandCatalogBase: BrandCatalog[] = [
   {
     id: "bermad",
     name: "Bermad",
@@ -1021,6 +1156,7 @@ export const brandCatalog: BrandCatalog[] = [
     id: "big-dutchman",
     name: "Big Dutchman",
     group: "otras",
+    logo: blogo("big-dutchman"),
     url: "https://www.bigdutchman.com/es/pagina-de-inicio/",
     line: "Equipos avícolas y porcinos",
     summary: "Alimentación, bebederos y equipamiento para producción avícola y porcina, desde Alemania.",
@@ -1063,3 +1199,6 @@ export const brandCatalog: BrandCatalog[] = [
     ],
   },
 ];
+
+// Array.prototype.sort es estable: las marcas sin posición conservan su orden original.
+export const brandCatalog = [...brandCatalogBase].sort((a, b) => rank(a) - rank(b));

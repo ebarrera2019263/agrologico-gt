@@ -2,10 +2,8 @@
 
 import { useState, type KeyboardEvent } from "react";
 import { waTo, zones } from "@/lib/content";
-import { MAP_SIZE, mapCentroids, mapPaths } from "@/lib/map-paths";
+import { MAP_SIZE, caribeLabel, mapCentroids, mapPaths } from "@/lib/map-paths";
 import { Phone, Pin, WhatsApp } from "./icons";
-
-const CONTEXT = ["mx", "pa"];
 
 // Mapa de zonas de venta: tocar una zona (en el mapa o en la lista) muestra su contacto.
 export default function ZoneMap() {
@@ -26,7 +24,7 @@ export default function ZoneMap() {
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
       {/* Lista de zonas: misma acción que el mapa, accesible con teclado y lector de pantalla. */}
       <ul className="order-2 self-start divide-y divide-white/15 border-y border-white/15 lg:order-1">
-        {zones.map((z) => {
+        {zones.filter((z) => !z.mapOnly).map((z) => {
           const on = z.id === selected;
           return (
             <li key={z.id}>
@@ -67,11 +65,17 @@ export default function ZoneMap() {
             viewBox={`0 0 ${MAP_SIZE.w} ${MAP_SIZE.h}`}
             className="h-auto w-full"
             role="group"
-            aria-label="Mapa de zonas de venta en Centroamérica"
+            aria-label="Mapa de zonas de venta en Centroamérica y el Caribe"
           >
-            {CONTEXT.map((k) => (
-              <path key={k} d={mapPaths[k]} className="fill-white/[0.07]" />
-            ))}
+            <path d={mapPaths.context} className="fill-white/[0.07]" />
+            <text
+              x={caribeLabel[0]}
+              y={caribeLabel[1]}
+              textAnchor="middle"
+              className="pointer-events-none fill-white/70 text-[22px] font-medium tracking-[0.2em] uppercase"
+            >
+              Caribe
+            </text>
             {zones.map((z) => {
               const on = z.id === selected;
               return (
@@ -95,8 +99,8 @@ export default function ZoneMap() {
             <path d={mapPaths["gt-borders"]} className="pointer-events-none fill-none stroke-brand-800" strokeWidth={1.2} />
             {pin && (
               <g key={zone.id} className="zone-pin pointer-events-none" transform={`translate(${pin[0]} ${pin[1]})`}>
-                <circle r="14" className="fill-sun/30" />
-                <circle r="6" className="fill-white stroke-brand-900" strokeWidth={2} />
+                <circle r="16" className="fill-sun/30" />
+                <circle r="7" className="fill-white stroke-brand-900" strokeWidth={2} />
               </g>
             )}
           </svg>
@@ -107,6 +111,8 @@ export default function ZoneMap() {
           <p className="text-sm font-semibold text-brand-600">Zona de venta</p>
           <p className="mt-1 text-2xl font-medium text-balance">{label}</p>
           <p className="mt-1 text-[15px] text-brand-900/75">{zone.detail}</p>
+          <p className="mt-4 text-sm font-semibold text-brand-600">Asesor</p>
+          <p className="mt-1 text-lg font-medium">{zone.advisor}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href={`tel:${zone.phone.replace(/\s/g, "")}`}

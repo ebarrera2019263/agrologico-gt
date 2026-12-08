@@ -8,6 +8,8 @@ const slides = [
   { src: "/img/photos/planta.jpg", alt: "Instalaciones agroindustriales con naves y casas malla" },
   { src: "/img/photos/riego-campo.jpg", alt: "Riego por aspersión en campo de cultivo" },
   { src: "/img/photos/pivote.jpg", alt: "Pivote central regando un campo" },
+  { src: "/img/photos/flota-invernadero.jpg", alt: "Camionetas de Agrologico frente a un invernadero" },
+  { src: "/img/photos/flota-campo.jpg", alt: "Camioneta de Agrologico junto a un cultivo en campo" },
 ];
 
 export default function AboutCarousel() {

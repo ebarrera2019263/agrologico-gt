@@ -50,19 +50,44 @@ export default function ProductRail() {
                 <h3 className="text-xl leading-snug font-medium text-brand-900">
                   {p.title[0]}
                   <br />
-                  {p.title[1]}
+                  {/* Si el título tiene una sola línea, se reserva la segunda para alinear el texto con las demás tarjetas. */}
+                  {p.title[1] || "\u00a0"}
                 </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-brand-900/75">{p.desc}</p>
               </div>
               <div className="relative mt-auto h-[190px]">
                 <div className="absolute -inset-x-10 top-8 bottom-0 rounded-t-[50%] bg-brand-100/70" />
-                <Image
-                  src={p.img}
-                  alt=""
-                  fill
-                  sizes="264px"
-                  className="object-contain p-6 mix-blend-multiply transition-transform duration-500 ease-out-quart group-hover:scale-105"
-                />
+                {p.img2 && "pair" in p ? (
+                  // Dos bombas (JPG con fondo blanco): la segunda detrás y más arriba, sin tapar la flecha.
+                  // Cada imagen hace su propio escalado al pasar el cursor para que mix-blend-multiply siga funcionando.
+                  <>
+                    <div className="absolute bottom-[62px] left-[104px] aspect-[1027/565] w-[136px]">
+                      <Image src={p.img2} alt="" fill sizes="136px" className="object-contain mix-blend-multiply transition-transform duration-500 ease-out-quart group-hover:scale-105" />
+                    </div>
+                    <div className="absolute bottom-[14px] left-[16px] aspect-[555/359] w-[140px]">
+                      <Image src={p.img} alt="" fill sizes="140px" className="object-contain mix-blend-multiply transition-transform duration-500 ease-out-quart group-hover:scale-105" />
+                    </div>
+                  </>
+                ) : p.img2 ? (
+                  // Dos rollos (PNG con fondo transparente): el segundo detrás y un poco más alto,
+                  // ambos a la misma escala y sin tapar el botón de la flecha.
+                  <div className="absolute inset-0 transition-transform duration-500 ease-out-quart group-hover:scale-105">
+                    <div className="absolute bottom-[30px] left-[94px] aspect-[626/497] w-[108px]">
+                      <Image src={p.img2} alt="" fill sizes="108px" className="object-contain drop-shadow-[0_6px_8px_rgba(0,53,43,0.18)]" />
+                    </div>
+                    <div className="absolute bottom-[16px] left-[24px] aspect-[800/648] w-[120px]">
+                      <Image src={p.img} alt="" fill sizes="120px" className="object-contain" />
+                    </div>
+                  </div>
+                ) : (
+                  <Image
+                    src={p.img}
+                    alt=""
+                    fill
+                    sizes="264px"
+                    className={`object-contain ${p.imgClass ?? "p-6"} mix-blend-multiply transition-transform duration-500 ease-out-quart group-hover:scale-105`}
+                  />
+                )}
               </div>
               <span className="absolute right-5 bottom-5 grid size-10 place-items-center rounded-full bg-white text-brand-600 shadow-sm transition-colors group-hover:bg-brand-600 group-hover:text-white">
                 <Arrow className="size-5" />
